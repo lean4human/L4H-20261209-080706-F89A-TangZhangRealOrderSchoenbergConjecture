@@ -24,6 +24,30 @@
           "value": "这个系数刻画以原点为单根的多项式，其临界点倒数矩可以有多大。等号条件考察在每个实数阶下，达到该系数是否迫使其余各根重合。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the unique derivative root is z₁/2, so the two sides agree. At p = 1 the coefficient is 2, and the paper's same-ray case gives equality for the distinct roots 1 and 2.",
+        "correspondence": {
+          "conclusion": "The reciprocal moment is at most the stated coefficient times the reciprocal moment of the nonzero roots, and equality at the same exponent is equivalent to pairwise equality of those roots.",
+          "correspondence": "Fin n enumerates the original root tuple and Polynomial.roots retains algebraic multiplicity. For a positive modulus t, t raised to −p equals the reciprocal of t raised to p. Both conjuncts use the same sums.",
+          "definitions": "Lean constructs the normalized complex polynomial as X times the finite product of X − C(z_j), sums over the derivative's root multiset, and uses real powers of complex norms.",
+          "hypotheses": "The natural number n is positive, all n indexed complex roots are nonzero, and the real exponent p is at least one. Repeated entries are allowed and the derivative is automatically nonzero at the origin.",
+          "reviewer": "site-review-frr_Q_kN_qyaLhPMsF-aYvlmpAl6_L2nVOrYPoZ4x3E",
+          "scope": "The target contains the original universal conjunction. Corollary 5.4 supplies a direct endpoint refutation. Conjecture 6.3 treats a different quadratic bound and equality condition.",
+          "source_statement": "The frozen manuscript reproduces Tang and Zhang's Conjecture 1.13 in arXiv:2508.10341v3, Section 1.4, print and PDF page 7, including the equality condition at every p ≥ 1."
+        },
+        "dependencies": "The target uses Mathlib's complex polynomial derivative, algebraic root multiset, complex norm and real exponentiation. The optional proof submission imports the distinct pinned TrureTuring theorem of negation.",
+        "domains": "The index type is Fin n for a positive natural n, the polynomial and its roots are complex, and both moments and the exponent are real.",
+        "evidence": {
+          "audit_sha256": "515424e8db39dfe8d2af2c80ce859bb5158fc8457caded72a6674db6d02795c6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "63987d2bba8efda4846e95bbc492fc31f19a54833de4f5969a8cbb951c4f3a02"
+        },
+        "nonvacuity": "The tuple (1, 2) at n = 2 and p = 1 meets every hypothesis. Its two derivative roots are positive with reciprocal sum 3, which equals 2 times (1 + 1/2).",
+        "preparer": "site-publication-544a9d29b6159930eed56269253cd27d304531ce",
+        "reviewer": "site-review-frr_Q_kN_qyaLhPMsF-aYvlmpAl6_L2nVOrYPoZ4x3E",
+        "source_sha256": "5155e6cfd8c0a6661cca7367f1f059509e91d651db7ec9f11d07859861705cc3",
+        "target_digest": "53451c67cee738625591b940001f43e0f443b8fb926ae42f4a37acc70426122f"
+      },
       "source": {
         "authors": [
           "Quanyu Tang",
@@ -35,7 +59,7 @@
         "revision": "544a9d29b6159930eed56269253cd27d304531ce",
         "sha256": "5155e6cfd8c0a6661cca7367f1f059509e91d651db7ec9f11d07859861705cc3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "53451c67cee738625591b940001f43e0f443b8fb926ae42f4a37acc70426122f"
     }
   }

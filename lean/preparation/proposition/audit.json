@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included and repeated nonzero entries are permitted, including the constant tuples in the conjecture.",
+      "clause": "dimension-and-root-tuple",
+      "conclusion": "Both the reciprocal inequality and equality equivalence are required for each admissible root tuple.",
+      "definitions": "A function Fin n → ℂ gives exactly n ordered complex entries, with a zero-based index convention.",
+      "dependencies": "Mathlib supplies natural numbers, finite indexing and the field of complex numbers. The root data are explicit inputs.",
+      "hypotheses": "The inequalities 1 ≤ n and z j ≠ 0 for every j ensure a positive dimension and a simple root at the origin.",
+      "nonvacuity": "At dimension two the tuple with entries 1 and 2 satisfies positivity of the dimension and both nonzero hypotheses.",
+      "quantifiers": "Every positive integer dimension and every tuple of that dimension is quantified before the real exponent.",
+      "scope_and_credit": "Tang and Zhang's Section 1.4 and Conjecture 1.13 treat arbitrary nonzero complex entries with their multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 this definition gives X(X − C(z₁)), whose derivative is linear with root z₁/2.",
+      "clause": "normalized-polynomial",
+      "conclusion": "The polynomial has degree n + 1, a zero at the origin and all the listed nonzero roots with the prescribed repetitions.",
+      "definitions": "Polynomial.X is the indeterminate and Polynomial.C embeds each scalar as a constant, so the product is the displayed factorization.",
+      "dependencies": "Mathlib's complex polynomial ring and finite product implement the factorization used in the source.",
+      "hypotheses": "Each factor X − C(z_j) is monic and nonzero, and z_j ≠ 0 makes the separate factor X occur exactly once.",
+      "nonvacuity": "For the admissible tuple (1, 2) the construction gives Z(Z − 1)(Z − 2) and derivative 3Z² − 6Z + 2.",
+      "quantifiers": "For each choice of n and z the same monic polynomial is used for every real p in the target.",
+      "scope_and_credit": "Tang and Zhang specify this normalization in Section 1.4, pages 6–7, and retain it in Corollary 5.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When every z_j = a ≠ 0, the derivative contributes n − 1 copies of a and one copy of a/(n + 1), including n = 1.",
+      "clause": "derivative-root-multiset",
+      "conclusion": "The derivative splits over ℂ, so the multiset sum includes all n critical points with their algebraic multiplicities.",
+      "definitions": "Polynomial.derivative is the formal derivative and Polynomial.roots lists complex roots with algebraic multiplicity in a multiset.",
+      "dependencies": "Mathlib supplies the formal derivative, root multiplicities and multiset map and sum operations used here.",
+      "hypotheses": "The derivative has degree n because the leading coefficient n + 1 is nonzero over ℂ, and P′(0) = ∏(−z_j) is nonzero.",
+      "nonvacuity": "The polynomial Z(Z − 1)(Z − 2) has two positive derivative roots 1 ± √3/3, both present in the sum.",
+      "quantifiers": "For every admissible tuple the derivative fixes all critical points, and the sum uses them at each real order.",
+      "scope_and_credit": "Section 1.4 defines w_k as the zeros of P′ and proves they are nonzero. The frozen README spells out their multiplicity convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal range includes p = 1 and all noninteger p > 1. At p = 1 each powered norm is an ordinary reciprocal.",
+      "clause": "real-order-and-reciprocals",
+      "conclusion": "The same p controls each reciprocal power and the coefficient in both the inequality and the equality test.",
+      "definitions": "The power on a real norm with real exponent is Real.rpow. For any positive norm t, t^(−p) = 1/t^p.",
+      "dependencies": "The Mathlib real power and complex norm definitions give the reciprocal identity on the positive inputs at hand.",
+      "hypotheses": "All original roots are nonzero and the derivative has zero-free root data since P′(0) = ∏(−z_j) ≠ 0.",
+      "nonvacuity": "For z = (1, 2), both moments are defined at p = 1 and at p = 3/2, which lie in the admissible range.",
+      "quantifiers": "The exponent p ranges over all real numbers at least one, uniformly after n and the root tuple are chosen.",
+      "scope_and_credit": "The paper's order in this display is expressed by a reciprocal p-power. Its corresponding signed power is −p.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient specializes to 2 at p = 1 and to n + 3 at p = 2, as in the paper's endpoint bounds.",
+      "clause": "sharp-reciprocal-moment-bound",
+      "conclusion": "The first conjunct states lhs ≤ rhs, taking the derivative-root moment on the left and the coefficient times the original-root moment on the right.",
+      "definitions": "The coefficient uses real casts of n in the numerator and denominator. The let bindings define exactly the two quantities surrounding ≤.",
+      "dependencies": "The formula uses ordinary real arithmetic, two finite sums and real norm powers. Corollaries 5.4 and 8.2 recover the displayed special cases.",
+      "hypotheses": "The positive dimension makes the denominator real and nonzero, and all sums use the same p and the same normalized polynomial.",
+      "nonvacuity": "Constant nonzero tuples reach the coefficient because their derivative roots are a with multiplicity n − 1 and a/(n + 1) once.",
+      "quantifiers": "The bound is required for every positive n, nonzero complex tuple and real p ≥ 1 quantified in the proposition.",
+      "scope_and_credit": "The coefficient and direction originate in Conjecture 1.13. The fixed TrureTuring result proves the bound for all p ≥ 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 pairwise equality is automatic and the moment equality holds. At p = 1, roots 1 and 2 contradict the necessity direction.",
+      "clause": "equality-biconditional",
+      "conclusion": "The right conjunct requires equal moments to force coincident roots and coincident roots to give equal moments.",
+      "definitions": "Equality compares the same lhs and rhs as in the bound, and ∀ i j, z i = z j expresses that all indexed roots coincide.",
+      "dependencies": "The independently submitted proof uses TangZhangRealOrder.counterexample at the pinned TrureTuring commit, after unfolding the same proposition.",
+      "hypotheses": "The equivalence carries exactly the dimension, nonvanishing and exponent hypotheses of the bound and includes the endpoint p = 1.",
+      "nonvacuity": "At n = 2 and p = 1 the two critical points of Z(Z − 1)(Z − 2) are positive and their reciprocal sum is 3 = 2(1 + 1/2).",
+      "quantifiers": "The equality equivalence remains inside the universal quantifier over p ≥ 1 and applies for every admissible n and root tuple.",
+      "scope_and_credit": "The biconditional is Tang and Zhang's original claim. Their Corollary 5.4 implies the endpoint refutation, and the upstream theorem result proves the biconditional for p > 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "63987d2bba8efda4846e95bbc492fc31f19a54833de4f5969a8cbb951c4f3a02",
+  "repository": "lean4human/L4H-20261209-080706-F89A-TangZhangRealOrderSchoenbergConjecture",
+  "reviewer_operation": "site-review-frr_Q_kN_qyaLhPMsF-aYvlmpAl6_L2nVOrYPoZ4x3E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and arXiv:2508.10341v3 Section 1.4 specify the same normalized polynomial and nonzero root tuple, its full derivative root multiset, the universal real order p ≥ 1, the displayed bound, and the biconditional governing equality at each order. The target preserves all of these. The zero exclusion for derivative roots follows from P′(0) = ∏(−z_j). Corollary 5.4 and the fixed Lean counterexample establish the endpoint refutation while the target retains the entire statement made on page 7.",
+  "source_digest": "5155e6cfd8c0a6661cca7367f1f059509e91d651db7ec9f11d07859861705cc3",
+  "target_id": "proposition"
+}

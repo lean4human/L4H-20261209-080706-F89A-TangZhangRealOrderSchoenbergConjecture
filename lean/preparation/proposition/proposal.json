@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ be an integer and let $z_1,\\ldots,z_n$ be nonzero complex numbers.",
+      "id": "dimension-and-root-tuple",
+      "lean_fragment": "∀ (n : ℕ), 1 ≤ n → ∀ (z : Fin n → ℂ), (∀ j, z j ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $P(Z)=Z\\prod_{j=1}^n(Z-z_j)$",
+      "id": "normalized-polynomial",
+      "lean_fragment": "noncomputable def tangZhangPolynomial {n : ℕ} (z : Fin n → ℂ) : Polynomial ℂ :=\n  Polynomial.X * ∏ j, (Polynomial.X - Polynomial.C (z j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $w_1,\\ldots,w_n$ be the roots of $P'$ counted with algebraic multiplicity.",
+      "id": "derivative-root-multiset",
+      "lean_fragment": "((Polynomial.derivative (tangZhangPolynomial z)).roots.map\n          (fun w => ‖w‖ ^ (-p))).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $p\\ge 1$, the conjecture asserts",
+      "id": "real-order-and-reciprocals",
+      "lean_fragment": "∀ (p : ℝ), 1 ≤ p →\n      let lhs :=\n        ((Polynomial.derivative (tangZhangPolynomial z)).roots.map\n          (fun w => ‖w‖ ^ (-p))).sum\n      let rhs := tangZhangCoefficient n p * ∑ j, ‖z j‖ ^ (-p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k=1}^{n}\\frac{1}{|w_k|^p}\n\\le \\frac{(n+1)^p+n-1}{n}\\sum_{j=1}^{n}\\frac{1}{|z_j|^p}.",
+      "id": "sharp-reciprocal-moment-bound",
+      "lean_fragment": "noncomputable def tangZhangCoefficient (n : ℕ) (p : ℝ) : ℝ :=\n  (((n : ℝ) + 1) ^ p + n - 1) / n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each such $p$, equality holds if and only if $z_1=\\cdots=z_n$.",
+      "id": "equality-biconditional",
+      "lean_fragment": "lhs ≤ rhs ∧ (lhs = rhs ↔ ∀ i j, z i = z j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-544a9d29b6159930eed56269253cd27d304531ce",
+  "reading": {
+    "en": {
+      "contribution": "The distinct roots 1 and 2 yield equality at real order one and thereby refute the original conjunction. The fixed TrureTuring development formalizes this disproof and establishes the sharp inequality throughout the stated range and equality rigidity for p > 1.",
+      "credit": "Quanyu Tang and Teng Zhang state Conjecture 1.13 in arXiv:2508.10341v3, Section 1.4, page 7. Their Corollary 5.4 already implies the endpoint counterexample from its common-ray equality case. TrureTuring formalizes an explicit counterexample and proves the all-order inequality and the strict-order equality characterization.",
+      "motivation": "This conjecture asks for a sharp bound for reciprocal critical-point moments across all real exponents starting at one, together with the configurations that attain the bound.",
+      "statement": "Let $n\\ge 1$ be an integer and let $z_1,\\ldots,z_n$ be nonzero complex numbers. Define $P(Z)=Z\\prod_{j=1}^n(Z-z_j)$ and let $w_1,\\ldots,w_n$ be the roots of $P'$ counted with algebraic multiplicity.\n\nFor every real $p\\ge 1$, the conjecture asserts\n$$\n\\sum_{k=1}^{n}\\frac{1}{|w_k|^p}\n\\le \\frac{(n+1)^p+n-1}{n}\\sum_{j=1}^{n}\\frac{1}{|z_j|^p}.\n$$\n\nAt each such $p$, equality holds if and only if $z_1=\\cdots=z_n$.",
+      "title": "Tang–Zhang Conjecture 1.13 on real-order Schoenberg inequalities"
+    },
+    "zh": {
+      "contribution": "两个不同的非零根 1 和 2 在实数阶一时使原式取等，因而否证完整猜想。固定版本的 TrureTuring 形式化了这个反例，并证明全范围尖锐上界及严格大于一时的等号等价。",
+      "credit": "Quanyu Tang 与 Teng Zhang 在 arXiv:2508.10341v3 第 1.4 节第 7 页提出猜想 1.13。两人的推论 5.4 给出同射线取等，已直接蕴含端点反例。TrureTuring 给出显式 Lean 否证，并证明全范围上界及严格阶数的等号等价。",
+      "motivation": "猜想寻求从实数阶一开始的临界点倒数矩尖锐上界，并考察在哪些非零根的构型下能取到该上界。",
+      "statement": "设 $n\\ge 1$ 为整数，$z_1,\\ldots,z_n$ 为非零复数。令 $P(Z)=Z\\prod_{j=1}^n(Z-z_j)$，并按代数重数列出 $P'$ 的根 $w_1,\\ldots,w_n$。\n\n猜想断言对每个实数 $p\\ge 1$，均有\n$$\n\\sum_{k=1}^{n}\\frac{1}{|w_k|^p}\n\\le \\frac{(n+1)^p+n-1}{n}\\sum_{j=1}^{n}\\frac{1}{|z_j|^p}.\n$$\n\n对每个这样的 $p$，等号成立当且仅当 $z_1=\\cdots=z_n$。",
+      "title": "Tang–Zhang 猜想 1.13：实数阶 Schoenberg 型倒数矩不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-080706-F89A-TangZhangRealOrderSchoenbergConjecture",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the unique derivative root is z₁/2, so the two sides agree. At p = 1 the coefficient is 2, and the paper's same-ray case gives equality for the distinct roots 1 and 2.",
+    "correspondence": {
+      "conclusion": "The reciprocal moment is at most the stated coefficient times the reciprocal moment of the nonzero roots, and equality at the same exponent is equivalent to pairwise equality of those roots.",
+      "correspondence": "Fin n enumerates the original root tuple and Polynomial.roots retains algebraic multiplicity. For a positive modulus t, t raised to −p equals the reciprocal of t raised to p. Both conjuncts use the same sums.",
+      "definitions": "Lean constructs the normalized complex polynomial as X times the finite product of X − C(z_j), sums over the derivative's root multiset, and uses real powers of complex norms.",
+      "hypotheses": "The natural number n is positive, all n indexed complex roots are nonzero, and the real exponent p is at least one. Repeated entries are allowed and the derivative is automatically nonzero at the origin.",
+      "reviewer": "site-review-frr_Q_kN_qyaLhPMsF-aYvlmpAl6_L2nVOrYPoZ4x3E",
+      "scope": "The target contains the original universal conjunction. Corollary 5.4 supplies a direct endpoint refutation. Conjecture 6.3 treats a different quadratic bound and equality condition.",
+      "source_statement": "The frozen manuscript reproduces Tang and Zhang's Conjecture 1.13 in arXiv:2508.10341v3, Section 1.4, print and PDF page 7, including the equality condition at every p ≥ 1."
+    },
+    "dependencies": "The target uses Mathlib's complex polynomial derivative, algebraic root multiset, complex norm and real exponentiation. The optional proof submission imports the distinct pinned TrureTuring theorem of negation.",
+    "domains": "The index type is Fin n for a positive natural n, the polynomial and its roots are complex, and both moments and the exponent are real.",
+    "nonvacuity": "The tuple (1, 2) at n = 2 and p = 1 meets every hypothesis. Its two derivative roots are positive with reciprocal sum 3, which equals 2 times (1 + 1/2).",
+    "preparer": "site-publication-544a9d29b6159930eed56269253cd27d304531ce",
+    "reviewer": "site-review-frr_Q_kN_qyaLhPMsF-aYvlmpAl6_L2nVOrYPoZ4x3E",
+    "source_sha256": "5155e6cfd8c0a6661cca7367f1f059509e91d651db7ec9f11d07859861705cc3",
+    "target_digest": "53451c67cee738625591b940001f43e0f443b8fb926ae42f4a37acc70426122f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Quanyu Tang",
+      "Teng Zhang"
+    ],
+    "locator": "§1.4, Conjecture 1.13, printed and PDF p. 7.",
+    "path": "README.md",
+    "prior_credit": "Tang and Zhang state Conjecture 1.13 on p. 7. Their Corollary 5.4 proves equality at p = 1 when the nonzero roots lie on a common ray. Since c(n,1) = 2, applying that corollary to n = 2 and (z_1,z_2) = (1,2) directly refutes the conjecture as stated. Corollary 8.2 proves the asserted bound and equality criterion at all positive even orders. TrureTuring formalizes the endpoint counterexample and proves the asserted bound for every real p ≥ 1 and the equality equivalence for every real p > 1.",
+    "revision": "544a9d29b6159930eed56269253cd27d304531ce",
+    "sha256": "5155e6cfd8c0a6661cca7367f1f059509e91d651db7ec9f11d07859861705cc3"
+  },
+  "source_digest": "5155e6cfd8c0a6661cca7367f1f059509e91d651db7ec9f11d07859861705cc3",
+  "sources": {
+    "README.md": {
+      "sha256": "5155e6cfd8c0a6661cca7367f1f059509e91d651db7ec9f11d07859861705cc3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Derivative\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.Analysis.Complex.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\n\nopen scoped BigOperators\n\nnoncomputable def tangZhangPolynomial {n : ℕ} (z : Fin n → ℂ) : Polynomial ℂ :=\n  Polynomial.X * ∏ j, (Polynomial.X - Polynomial.C (z j))\n\nnoncomputable def tangZhangCoefficient (n : ℕ) (p : ℝ) : ℝ :=\n  (((n : ℝ) + 1) ^ p + n - 1) / n\n\n/-- Tang–Zhang Conjecture 1.13, including the equality condition at `p = 1`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ (z : Fin n → ℂ), (∀ j, z j ≠ 0) →\n    ∀ (p : ℝ), 1 ≤ p →\n      let lhs :=\n        ((Polynomial.derivative (tangZhangPolynomial z)).roots.map\n          (fun w => ‖w‖ ^ (-p))).sum\n      let rhs := tangZhangCoefficient n p * ∑ j, ‖z j‖ ^ (-p)\n      lhs ≤ rhs ∧ (lhs = rhs ↔ ∀ i j, z i = z j)\n",
+    "state": "preparing",
+    "target_digest": "53451c67cee738625591b940001f43e0f443b8fb926ae42f4a37acc70426122f"
+  },
+  "target_id": "proposition"
+}
