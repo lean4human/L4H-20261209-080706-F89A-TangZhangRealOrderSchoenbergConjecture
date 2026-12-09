@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-080706-F89A-TangZhangRealOrderSchoenbergConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ be an integer and let $z_1,\\ldots,z_n$ be nonzero complex numbers. Define $P(Z)=Z\\prod_{j=1}^n(Z-z_j)$ and let $w_1,\\ldots,w_n$ be the roots of $P'$ counted with algebraic multiplicity.\n\nFor every real $p\\ge 1$, the conjecture asserts\n$$\n\\sum_{k=1}^{n}\\frac{1}{|w_k|^p}\n\\le \\frac{(n+1)^p+n-1}{n}\\sum_{j=1}^{n}\\frac{1}{|z_j|^p}.\n$$\n\nAt each such $p$, equality holds if and only if $z_1=\\cdots=z_n$.",
+          "title": "Tang–Zhang Conjecture 1.13 on real-order Schoenberg inequalities",
+          "value": "The coefficient tests how large the reciprocal moments of the critical points can be when a polynomial has a simple zero at the origin. The equality clause asks whether attaining the coefficient forces the other roots to coincide at every real order."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$ 为整数，$z_1,\\ldots,z_n$ 为非零复数。令 $P(Z)=Z\\prod_{j=1}^n(Z-z_j)$，并按代数重数列出 $P'$ 的根 $w_1,\\ldots,w_n$。\n\n猜想断言对每个实数 $p\\ge 1$，均有\n$$\n\\sum_{k=1}^{n}\\frac{1}{|w_k|^p}\n\\le \\frac{(n+1)^p+n-1}{n}\\sum_{j=1}^{n}\\frac{1}{|z_j|^p}.\n$$\n\n对每个这样的 $p$，等号成立当且仅当 $z_1=\\cdots=z_n$。",
+          "title": "Tang–Zhang 猜想 1.13：实数阶 Schoenberg 型倒数矩不等式",
+          "value": "这个系数刻画以原点为单根的多项式，其临界点倒数矩可以有多大。等号条件考察在每个实数阶下，达到该系数是否迫使其余各根重合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Quanyu Tang",
+          "Teng Zhang"
+        ],
+        "locator": "§1.4, Conjecture 1.13, printed and PDF p. 7.",
+        "path": "README.md",
+        "prior_credit": "Tang and Zhang state Conjecture 1.13 on p. 7. Their Corollary 5.4 proves equality at p = 1 when the nonzero roots lie on a common ray. Since c(n,1) = 2, applying that corollary to n = 2 and (z_1,z_2) = (1,2) directly refutes the conjecture as stated. Corollary 8.2 proves the asserted bound and equality criterion at all positive even orders. TrureTuring formalizes the endpoint counterexample and proves the asserted bound for every real p ≥ 1 and the equality equivalence for every real p > 1.",
+        "revision": "544a9d29b6159930eed56269253cd27d304531ce",
+        "sha256": "5155e6cfd8c0a6661cca7367f1f059509e91d651db7ec9f11d07859861705cc3"
+      },
+      "state": "preparing",
+      "target_digest": "53451c67cee738625591b940001f43e0f443b8fb926ae42f4a37acc70426122f"
+    }
+  }
 }
